@@ -1,0 +1,22 @@
+MURAL E GESTÃO DA IGREJA — PWA DE TESTE
+
+IMPORTANTE
+Este pacote é separado do APK e do ambiente oficial versão 22. O arquivo supabase.js deste pacote aponta exclusivamente para o projeto Supabase de teste:
+https://zqyayaitltjywxklxera.supabase.co
+
+CHAVE
+Foi configurada a chave publishable fornecida para o projeto de teste. Não coloque service_role/secret key no navegador.
+
+PUBLICAÇÃO
+1. Extraia o ZIP.
+2. Publique TODO o conteúdo da pasta Mural_Igreja_PWA_TESTE em um site HTTPS separado (por exemplo, um repositório/site exclusivo de teste no GitHub Pages).
+3. Não substitua arquivos do repositório oficial nem altere o fluxo de APK.
+4. Abra a URL HTTPS no Safari do iPhone e use Compartilhar > Adicionar à Tela de Início. No Android, use o menu do navegador > Instalar aplicativo/Adicionar à tela inicial.
+
+OFFLINE
+O service worker guarda a estrutura estática do aplicativo e permite abrir a interface já visitada sem conexão. Login, sincronização, gravações, uploads e dados remotos continuam dependendo da internet. Este pacote NÃO implementa fila offline de alterações.
+
+ATENÇÃO SOBRE O BANCO
+O script básico e o script de Storage foram executados segundo confirmação do usuário. Ainda é necessário verificar as políticas/tabelas e implantar a função Edge gerenciar-usuarios antes de testar todos os recursos administrativos. Cadastre usuários de teste no projeto TESTE; usuários do projeto oficial não são transferidos automaticamente.
+
+Não use dados reais sensíveis nesta fase. O aviso vermelho TESTE permanece visível para evitar confusão com o aplicativo oficial.

@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#991b1b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Igreja TESTE">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Mural Igreja — TESTE</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding-bottom: 56px;
+    }
+
+    header {
+      background: #0f766e;
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .header-usuario {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    #pillStatus {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    #btnSairHeader {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #btnSairHeader:hover {
+      background: #fecaca;
+    }
+
+    nav.abas {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      overflow-x: auto;
+      position: sticky;
+      top: 52px;
+      z-index: 15;
+    }
+
+    .tab-btn,
+    .nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active,
+    .nav-btn.active {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+
+    main#conteudo {
+      max-width: 780px;
+      margin: 14px auto 0;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    h3 {
+      font-size: 0.98rem;
+      margin: 16px 0 8px;
+      color: #0f766e;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin: 10px 0 4px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="file"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 12px;
+      min-height: 44px;
+      background: #0f766e;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #115e59;
+    }
+
+    .btn-zap {
+      background: #16a34a;
+    }
+
+    .btn-zap:hover {
+      background: #15803d;
+    }
+
+    .btn-del {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .metricas {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .metrica {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .metrica strong {
+      display: block;
+      font-size: 1rem;
+      color: #0f766e;
+    }
+
+    .metrica span {
+      font-size: 0.74rem;
+      color: #64748b;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0f766e;
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .item p {
+      font-size: 0.8rem;
+      color: #475569;
+      margin-top: 3px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    .badge-fixo {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .badge-urgente {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .area-certificado {
+      margin-top: 20px;
+      padding: 24px;
+      border: 2px solid #0f766e;
+      border-radius: 14px;
+      background: #f0fdfa;
+      text-align: center;
+    }
+
+    .area-certificado h4 {
+      font-size: 1.25rem;
+      margin: 6px 0;
+      color: #0f172a;
+    }
+
+    .nome-aluno-cert {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #0f766e;
+      margin: 10px 0;
+    }
+
+    @media print {
+      .no-print,
+      header,
+      nav.abas {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      main#conteudo {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="modern-ui.css">
+</head>
+<body>
+  <div id="avisoAmbienteTeste" role="status" style="position:sticky;top:0;z-index:10000;background:#991b1b;color:#fff;text-align:center;padding:7px 10px;font-weight:800;font-size:13px;letter-spacing:.4px">⚠️ AMBIENTE DE TESTE — NÃO É O APLICATIVO OFICIAL</div>
+  <header>
+    <h1>⛪ Mural da Igreja</h1>
+    <div class="header-usuario">
+      <span id="pillStatus">🔓 Sem Usuário (Mural / Login)</span>
+      <button type="button" id="btnSairHeader" style="display:none;" onclick="sairDoSistema()">🚪 Sair</button>
+    </div>
+  </header>
+
+  <nav class="abas" aria-label="Navegação principal">
+    <button type="button" class="tab-btn active" data-aba="mural" onclick="abrir('mural')">
+      📢 Mural
+    </button>
+    <button type="button" id="btnAbaMembros" class="tab-btn" data-aba="membros" style="display:none;" onclick="abrir('membros')">
+      👥 Membros
+    </button>
+    <button type="button" id="btnAbaEscalas" class="tab-btn" data-aba="escalas" style="display:none;" onclick="abrir('escalas')">
+      📅 Escalas
+    </button>
+    <button type="button" class="tab-btn" data-aba="louvor" onclick="abrir('louvor')">
+      🎵 Louvor
+    </button>
+    <button type="button" id="btnAbaMidia" class="tab-btn" data-aba="midia" style="display:none;" onclick="abrir('midia')">
+      📺 Mídia
+    </button>
+    <button type="button" id="btnAbaEBD" class="tab-btn" data-aba="ebd" onclick="abrirEBD()">
+      📖 EBD
+    </button>
+    <button type="button" id="btnAbaRestrita" class="tab-btn" data-aba="restrita" onclick="abrir('restrita')">
+      🔐 Área Restrita
+    </button>
+  </nav>
+
+  <main id="conteudo"></main>
+
+  <section id="painelBackup" class="no-print" style="max-width:780px;margin:12px auto;padding:12px 16px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;display:none;gap:8px;flex-wrap:wrap;">
+    <strong style="width:100%;color:#0f172a;">💾 Segurança dos dados</strong>
+    <button type="button" class="btn" style="flex:1;min-width:145px;margin-top:0;" onclick="fazerBackupSistema()">📥 Fazer backup</button>
+    <button type="button" class="btn" style="flex:1;min-width:145px;margin-top:0;background:#475569;" onclick="document.getElementById('arquivoBackupSistema').click()">📤 Restaurar backup</button>
+    <input id="arquivoBackupSistema" type="file" accept=".json,application/json" style="display:none" onchange="restaurarBackupSistema(event)">
+    <small style="width:100%;color:#64748b;">Salve uma cópia dos cadastros e históricos em outro local.</small>
+  </section>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="dados.js"></script>
+  <script src="funcoes.js"></script>
+  <script src="departamentos.js"></script>
+  <script src="lideres.js"></script>
+  <script src="mural.js"></script>
+  <script src="escalas.js"></script>
+  <script src="louvor.js"></script>
+  <script src="midia.js"></script>
+  <script src="usuarios.js"></script>
+  <script src="ebd.js"></script>
+  <script src="membros.js"></script>
+  <script>
+    const ABAS_SISTEMA_MEMBROS = ["mural", "membros", "escalas", "louvor", "midia", "ebd", "restrita"];
+    const CAMPOS_SISTEMA_MEMBROS = [
+      "mural",
+      "membros",
+      "membros_alterar",
+      "escalas",
+      "escalas_ver",
+      "escalas_alterar",
+      "louvor",
+      "midia",
+      "ebd",
+      "restrita"
+    ];
+
+    const PERMISSOES_MEMBROS_CONFIG = {
+      usuariosQuePodemVer: [],
+      usuariosQuePodemAlterar: [],
+      perfisQuePodemVer: ["admin", "pastor", "secretaria", "lider", "restrita"],
+      perfisQuePodemAlterar: ["admin", "pastor", "secretaria"]
+    };
+
+    let _atualizandoPermissoesUI = false;
+    let _abrindoAbaEmCurso = false;
+
+    function normalizarTextoPermissao(v) {
+      return String(v || "").trim().toLowerCase();
+    }
+
+    function lerJSONStorageSeguro(chave, padrao) {
+      try {
+        const raw = localStorage.getItem(String(chave));
+        if (!raw || raw === "null" || raw === "undefined") return padrao;
+        return JSON.parse(raw);
+      } catch (e) {
+        return padrao;
+      }
+    }
+
+    function salvarJSONStorageSeguro(chave, valor) {
+      try {
+        localStorage.setItem(String(chave), JSON.stringify(valor));
+      } catch (e) {}
+    }
+
+    function obterListaUsuariosIndexSafe() {
+      const chave = (typeof K !== "undefined" && K && K.usuarios) ? K.usuarios : "ig_usuarios";
+      const lista = lerJSONStorageSeguro(chave, []);
+      if (Array.isArray(lista) && lista.length) return lista;
+      const fallback = lerJSONStorageSeguro("ig_usuarios", []);
+      return Array.isArray(fallback) ? fallback : [];
+    }
+
+    function obterUsuarioLogadoIndexSafe() {
+      if (typeof sessaoEstaDeslogada === "function" && sessaoEstaDeslogada()) {
+        return null;
+      }
+      if (window._sessaoEncerradaManualmente) {
+        return null;
+      }
+
+      let u = null;
+      if (typeof obterUsuarioLogado === "function") {
+        try {
+          u = obterUsuarioLogado();
+        } catch (e) {}
+      }
+
+      if (!u) {
+        const chaveUser = (typeof K !== "undefined" && K && K.usuario) ? K.usuario : "ig_usuario_logado";
+        u = lerJSONStorageSeguro(chaveUser, null) || lerJSONStorageSeguro("ig_usuario_logado", null);
+      }
+
+      if (!u || typeof u !== "object") return null;
+
+      const lista = obterListaUsuariosIndexSafe();
+      if (lista.length) {
+        const atualizado = lista.find(item =>
+          (u.id && String(item.id) === String(u.id)) ||
+          (u.usuario && String(item.usuario || "").toLowerCase() === String(u.usuario || "").toLowerCase())
+        );
+        if (atualizado) return atualizado;
+      }
+
+      return u;
+    }
+
+    function obterInfoUsuarioAtualMembros() {
+      const u = obterUsuarioLogadoIndexSafe();
+      if (!u) return null;
+
+      const login = normalizarTextoPermissao(u.usuario || u.login || u.email || u.nome);
+      const nivel = normalizarTextoPermissao(u.nivelAcesso || u.perfil || u.cargo || u.role);
+      return { raw: u, login, nivel };
+    }
+
+    function lerBooleanoEmColecao(colecao, chave) {
+      if (!colecao) return null;
+      const chaveNorm = normalizarTextoPermissao(chave);
+
+      if (Array.isArray(colecao)) {
+        const itensNorm = colecao.map(normalizarTextoPermissao);
+        if (itensNorm.includes(chaveNorm)) return true;
+        return null;
+      }
+
+      if (typeof colecao === "object") {
+        if (typeof colecao[chave] === "boolean") return colecao[chave];
+        if (typeof colecao[chaveNorm] === "boolean") return colecao[chaveNorm];
+      }
+
+      return null;
+    }
+
+    function ehContaAdminPadrao(u, login, nivel) {
+      const idNorm = normalizarTextoPermissao(u && u.id);
+      const usuarioNorm = normalizarTextoPermissao(u && u.usuario);
+      return (
+        idNorm === "admin" ||
+        idNorm === "user_sec_geral" ||
+        usuarioNorm === "admin" ||
+        login === "admin" ||
+        nivel.includes("admin")
+      );
+    }
+
+    function usuarioTemAcessoRestrita() {
+      const info = obterInfoUsuarioAtualMembros();
+      if (!info) return false;
+      const u = info.raw;
+
+      if (ehContaAdminPadrao(u, info.login, info.nivel)) {
+        return true;
+      }
+
+      const permCampos = lerBooleanoEmColecao(u.camposPermitidos, "restrita");
+      if (typeof permCampos === "boolean") return permCampos;
+
+      const permAbas = lerBooleanoEmColecao(u.abasPermitidas, "restrita");
+      if (typeof permAbas === "boolean") return permAbas;
+
+      return (
+        info.nivel.includes("pastor") ||
+        info.nivel.includes("secret") ||
+        info.nivel.includes("restrit")
+      );
+    }
+
+    function usuarioPodeVerEscalas() {
+      const info = obterInfoUsuarioAtualMembros();
+      if (!info) return false;
+
+      const u = info.raw;
+      const permEscalasAlterar = lerBooleanoEmColecao(u.camposPermitidos, "escalas_alterar");
+      if (permEscalasAlterar === true) return true;
+
+      const permEscalasVer = lerBooleanoEmColecao(u.camposPermitidos, "escalas_ver");
+      if (permEscalasVer === true) return true;
+
+      const permCampos = lerBooleanoEmColecao(u.camposPermitidos, "escalas");
+      if (permCampos === false && permEscalasVer !== true) return false;
+      if (permCampos === true) return true;
+
+      const permAbasVer = lerBooleanoEmColecao(u.abasPermitidas, "escalas_ver");
+      if (permAbasVer === true) return true;
+
+      const permAbas = lerBooleanoEmColecao(u.abasPermitidas, "escalas");
+      if (permAbas === false && permEscalasVer !== true) return false;
+      if (permAbas === true) return true;
+
+      return false;
+    }
+
+    function usuarioPodeVerMembros() {
+      const info = obterInfoUsuarioAtualMembros();
+      if (!info) return false;
+      const u = info.raw;
+
+      const listaVer = PERMISSOES_MEMBROS_CONFIG.usuariosQuePodemVer.map(normalizarTextoPermissao);
+      if (listaVer.length && info.login && listaVer.includes(info.login)) {
+        return true;
+      }
+
+      const permAlterarCampo = lerBooleanoEmColecao(u.camposPermitidos, "membros_alterar");
+      if (permAlterarCampo === true) return true;
+
+      const permCampo = lerBooleanoEmColecao(u.camposPermitidos, "membros");
+      if (typeof permCampo === "boolean") return permCampo;
+
+      const permAba = lerBooleanoEmColecao(u.abasPermitidas, "membros");
+      if (typeof permAba === "boolean") return permAba;
+
+      const perfisVer = PERMISSOES_MEMBROS_CONFIG.perfisQuePodemVer.map(normalizarTextoPermissao);
+      if (perfisVer.some(p => p && info.nivel.includes(p))) {
+        return true;
+      }
+
+      return false;
+    }
+
+    function usuarioPodeAlterarMembros() {
+      const info = obterInfoUsuarioAtualMembros();
+      if (!info) return false;
+      const u = info.raw;
+
+      const listaAlterar = PERMISSOES_MEMBROS_CONFIG.usuariosQuePodemAlterar.map(normalizarTextoPermissao);
+      if (listaAlterar.length && info.login && listaAlterar.includes(info.login)) {
+        return true;
+      }
+
+      const permAlterarCampo = lerBooleanoEmColecao(u.camposPermitidos, "membros_alterar");
+      if (typeof permAlterarCampo === "boolean") return permAlterarCampo;
+
+      const perfisAlterar = PERMISSOES_MEMBROS_CONFIG.perfisQuePodemAlterar.map(normalizarTextoPermissao);
+      if (perfisAlterar.some(p => p && info.nivel.includes(p))) {
+        return true;
+      }
+
+      return false;
+    }
+
+    Object.assign(window, {
+      ABAS_SISTEMA_MEMBROS,
+      CAMPOS_SISTEMA_MEMBROS,
+      usuarioPodeVerMembros,
+      usuarioPodeAlterarMembros,
+      usuarioPodeVerEscalas,
+      usuarioTemAcessoRestrita
+    });
+
+    function atualizarStatusHeaderIndex() {
+      const info = obterInfoUsuarioAtualMembros();
+      const pill = document.getElementById("pillStatus");
+      const btnSair = document.getElementById("btnSairHeader");
+
+      const btnEntrar = document.getElementById("btnAbaRestrita");
+      if (btnEntrar) btnEntrar.textContent = info ? "🔐 Área Restrita" : "🔑 Entrar";
+
+      if (pill) {
+        const novoTexto = (info && info.raw)
+          ? `👤 ${info.raw.nome || info.raw.usuario || "Usuário"}${(info.raw.usuario ? ` (@${info.raw.usuario})` : "")}${(info.raw.nivelAcesso || info.raw.perfil) ? ` • ${info.raw.nivelAcesso || info.raw.perfil}` : ""}`
+          : "🔓 Mural público";
+        if (pill.textContent !== novoTexto) {
+          pill.textContent = novoTexto;
+        }
+      }
+
+      if (btnSair) {
+        const novoDisplay = info ? "" : "none";
+        if (btnSair.style.display !== novoDisplay) {
+          btnSair.style.display = novoDisplay;
+        }
+      }
+    }
+
+    function atualizarBotaoSairHeader() {
+      atualizarStatusHeaderIndex();
+    }
+
+    function atualizarPermissoesBotoesUI() {
+      if (_atualizandoPermissoesUI) return;
+      _atualizandoPermissoesUI = true;
+      try {
+        const info = obterInfoUsuarioAtualMembros();
+        const logado = Boolean(info && info.raw);
+        const regras = {
+          mural: true,
+          membros: logado && usuarioPodeVerMembros(),
+          escalas: logado && usuarioPodeVerEscalas(),
+          louvor: logado && Boolean(obterPermissoesGranulares(info.raw).louvor),
+          midia: logado && (String(info.raw.nivelAcesso || info.raw.perfil || "").toLowerCase().includes("midia") || Boolean(obterPermissoesGranulares(info.raw).midia) || (typeof ehUsuarioAdminPadrao === "function" && ehUsuarioAdminPadrao(info.raw))),
+          ebd: logado && Boolean(obterPermissoesGranulares(info.raw).ebd),
+          restrita: !logado || usuarioTemAcessoRestrita()
+        };
+        document.querySelectorAll("[data-aba]").forEach(btn => {
+          const aba = btn.getAttribute("data-aba");
+          if (Object.prototype.hasOwnProperty.call(regras, aba)) {
+            btn.style.display = regras[aba] ? "" : "none";
+          }
+        });
+        atualizarStatusHeaderIndex();
+      } finally {
+        _atualizandoPermissoesUI = false;
+      }
+    }
+
+    function atualizarVisibilidadeBotaoMembros() {
+      atualizarPermissoesBotoesUI();
+    }
+
+    function atualizarVisibilidadeBotaoEscalas() {
+      atualizarPermissoesBotoesUI();
+    }
+
+    function atualizarVisibilidadeBotaoRestrita() {
+      atualizarPermissoesBotoesUI();
+    }
+
+    async function entrarFallbackIndex() {
+      const loginInput = (document.getElementById("fallbackLoginUsuario")?.value || "").trim();
+      const senhaInput = document.getElementById("fallbackSenhaUsuario")?.value || "";
+      try {
+        await autenticarSupabase(loginInput, senhaInput);
+        atualizarPermissoesBotoesUI();
+        abrir("mural");
+      } catch (erro) { alert(erro.message || "Não foi possível entrar."); }
+    }
+
+    function trocarUsuarioRapidoFallbackIndex() {
+      alert("A troca de usuário deve ser feita pelo login do Supabase, usando nome e senha.");
+    }
+
+    function renderizarFallbackUsuariosIndex() {
+      const c = document.getElementById("conteudo");
+      if (!c) return;
+
+      const info = obterInfoUsuarioAtualMembros();
+      const usuarios = obterListaUsuariosIndexSafe();
+      const escSeg = typeof esc === "function" ? esc : (t => String(t ?? ""));
+
+      c.innerHTML = `
+        <h2>🔐 Área Restrita • Login e Usuários</h2>
+        <div class="item" style="margin-bottom:12px;">
+          <div>
+            ${info && info.raw
+              ? `<strong>👤 Logado: ${escSeg(info.raw.nome || info.raw.usuario)}</strong>
+                 <p>Perfil: <strong>${escSeg(info.raw.nivelAcesso || info.raw.perfil || "Sem perfil")}</strong></p>`
+              : `<strong>🔓 Sem usuário logado</strong>
+                 <p>Entre com seu usuário e senha ou selecione uma conta abaixo.</p>`}
+          </div>
+          ${info && info.raw
+            ? `<button type="button" class="btn-del" onclick="sairDoSistema()">🚪 Sair</button>`
+            : ""}
+        </div>
+
+        <label for="fallbackLoginUsuario">Usuário</label>
+        <input id="fallbackLoginUsuario" type="text" placeholder="Digite seu usuário" autocomplete="username">
+
+        <label for="fallbackSenhaUsuario">Senha</label>
+        <input id="fallbackSenhaUsuario" type="password" placeholder="Digite sua senha" autocomplete="current-password">
+
+        <button type="button" class="btn" onclick="entrarFallbackIndex()">Entrar</button>
+
+
+      `;
+    }
+
+    async function sairDoSistema() {
+      window._sessaoEncerradaManualmente = true;
+      try { if (typeof sairSupabase === "function") await sairSupabase(); } catch (e) { console.error(e); }
+      try {
+        if (typeof sairUsuario === "function") {
+          sairUsuario();
+        } else if (typeof logout === "function") {
+          logout();
+        }
+      } catch (e) {}
+
+      if (typeof marcarSessaoDeslogada === "function") {
+        try {
+          marcarSessaoDeslogada(true);
+        } catch (e) {}
+      }
+
+      try {
+        if (typeof K !== "undefined" && K && K.usuario) {
+          localStorage.removeItem(String(K.usuario));
+        }
+        localStorage.removeItem("ig_usuario_logado");
+        localStorage.removeItem("usuarioLogado");
+      } catch (e) {}
+
+      atualizarPermissoesBotoesUI();
+      abrir("mural");
+    }
+
+    function marcarAbaAtiva(nomeAba) {
+      document.querySelectorAll(".tab-btn, .nav-btn, [data-aba]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-aba") === nomeAba);
+      });
+    }
+
+    function usuarioPodePublicarMuralAtual() {
+      if (typeof sessaoEstaDeslogada === "function" && sessaoEstaDeslogada()) {
+        return false;
+      }
+      if (typeof podePublicarNoMural === "function") {
+        return Boolean(podePublicarNoMural());
+      }
+      return false;
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      atualizarPermissoesBotoesUI();
+      atualizarStatusHeaderIndex();
+      try { await restaurarSessaoSupabase(); } catch (e) { console.error(e); }
+      if (typeof atualizarStatusTopo === "function") atualizarStatusTopo();
+      if (typeof aplicarPermissoesNaInterface === "function") aplicarPermissoesNaInterface();
+    });
+  </script>
+  <script src="app.js"></script>
+
+  <script>
+    // Backup dos dados do sistema: exporta apenas as chaves próprias da aplicação (ig_*).
+    // Backup fica dentro da Área Restrita e é exclusivo da conta administradora.
+    function usuarioPodeGerenciarBackup() {
+      try {
+        const info = typeof obterInfoUsuarioAtualMembros === "function" ? obterInfoUsuarioAtualMembros() : null;
+        if (!info || !info.raw) return false;
+        return typeof ehContaAdminPadrao === "function" && ehContaAdminPadrao(info.raw, info.login, info.nivel);
+      } catch(e) { return false; }
+    }
+    function atualizarPainelBackup() {
+      const painel = document.getElementById("painelBackup");
+      const conteudo = document.getElementById("conteudo");
+      const botaoRestrita = document.getElementById("btnAbaRestrita");
+      if (!painel || !conteudo) return;
+      const areaRestritaAberta = Boolean(botaoRestrita && botaoRestrita.classList.contains("ativa"));
+      if (areaRestritaAberta && usuarioPodeGerenciarBackup()) {
+        if (painel.parentElement !== conteudo) conteudo.appendChild(painel);
+        painel.style.display = "flex";
+      } else {
+        painel.style.display = "none";
+        if (painel.parentElement !== document.body) document.body.appendChild(painel);
+      }
+    }
+    document.addEventListener("DOMContentLoaded", function() {
+      atualizarPainelBackup();
+      const conteudo = document.getElementById("conteudo");
+      if (conteudo && typeof MutationObserver !== "undefined") {
+        new MutationObserver(atualizarPainelBackup).observe(conteudo, {childList:true, subtree:true});
+      }
+      const botaoRestrita = document.getElementById("btnAbaRestrita");
+      if (botaoRestrita) botaoRestrita.addEventListener("click", function(){ setTimeout(atualizarPainelBackup, 80); });
+      document.querySelectorAll(".tab-btn").forEach(function(btn){ btn.addEventListener("click", function(){ setTimeout(atualizarPainelBackup, 80); }); });
+    });
+    function coletarDadosBackupSistema() {
+      const dados = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const chave = localStorage.key(i);
+        if (chave && chave.startsWith("ig_")) dados[chave] = localStorage.getItem(chave);
+      }
+      return dados;
+    }
+    function fazerBackupSistema() {
+      if (!usuarioPodeGerenciarBackup()) { alert("Entre com uma conta autorizada para fazer o backup."); return; }
+      const backup = { sistema: "Mural e Gestão da Igreja", formato: 1, criadoEm: new Date().toISOString(), dados: coletarDadosBackupSistema() };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "backup_igreja_" + new Date().toISOString().slice(0,10) + ".json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      alert("Backup criado! Guarde o arquivo em local seguro.");
+    }
+    function restaurarBackupSistema(event) {
+      const arquivo = event.target.files && event.target.files[0];
+      if (!arquivo) return;
+      if (!usuarioPodeGerenciarBackup()) { alert("Entre com uma conta autorizada para restaurar o backup."); event.target.value = ""; return; }
+      const leitor = new FileReader();
+      leitor.onload = function() {
+        try {
+          const backup = JSON.parse(String(leitor.result || ""));
+          if (!backup || backup.sistema !== "Mural e Gestão da Igreja" || !backup.dados || typeof backup.dados !== "object") throw new Error("Arquivo de backup inválido.");
+          const chaves = Object.keys(backup.dados);
+          if (!chaves.length || chaves.some(k => !k.startsWith("ig_") || typeof backup.dados[k] !== "string")) throw new Error("O arquivo não contém dados válidos do sistema.");
+          if (!confirm("A restauração substituirá os dados atuais do sistema. Faça um backup antes. Deseja continuar?")) return;
+          // Valida todos os valores antes de alterar o armazenamento.
+          for (const k of chaves) { const v = backup.dados[k]; if (v !== "" && v !== "null" && v !== "undefined") JSON.parse(v); }
+          const atuais = [];
+          for (let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith("ig_")) atuais.push(k); }
+          atuais.forEach(k => localStorage.removeItem(k));
+          chaves.forEach(k => localStorage.setItem(k, backup.dados[k]));
+          alert("Backup restaurado! O sistema será recarregado.");
+          location.reload();
+        } catch(e) { alert("Não foi possível restaurar: " + (e.message || "arquivo inválido")); }
+        finally { event.target.value = ""; }
+      };
+      leitor.onerror = function(){ alert("Não foi possível ler o arquivo."); event.target.value = ""; };
+      leitor.readAsText(arquivo);
+    }
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('PWA offline indisponível:', err)));
+    }
+  </script>
+</body>
+</html>
